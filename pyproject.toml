@@ -1,0 +1,47 @@
+[build-system]
+requires = ["hatchling>=1.25.0"]
+build-backend = "hatchling.build"
+
+[project]
+name = "tinyprompt"
+version = "0.1.0"
+description = "CLI tool for semantic prompt compression using LLMLingua-2"
+readme = "README.md"
+requires-python = ">=3.9"
+license = { text = "MIT" }
+authors = [
+  { name = "Sid Edwards" }
+]
+keywords = ["llm", "prompt", "compression", "cli", "llmlingua"]
+classifiers = [
+  "Programming Language :: Python :: 3",
+  "License :: OSI Approved :: MIT License",
+  "Operating System :: OS Independent",
+  "Topic :: Scientific/Engineering :: Artificial Intelligence",
+  "Environment :: Console",
+]
+dependencies = [
+  "llmlingua>=0.2.2,<0.3",
+  "transformers>=4.41,<5",
+  "sentence-transformers>=2.2,<3",
+  "tiktoken>=0.6,<1",
+  "torch>=2.2,<3",
+  "evaluate>=0.4,<0.5",
+]
+
+[project.optional-dependencies]
+test = [
+  "pytest>=7.4",
+]
+
+[project.scripts]
+tinyprompt = "tinyprompt:main"
+
+[tool.hatch.build.targets.wheel]
+packages = []
+only-include = ["tinyprompt.py", "README.md", "LICENSE"]
+
+[tool.hatch.build.targets.sdist]
+include = ["tinyprompt.py", "README.md", "LICENSE", "pyproject.toml", "tests/**"]
+
+
